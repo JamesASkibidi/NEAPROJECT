@@ -4,14 +4,16 @@ import sqlite3
 
 
 class DatabaseHandler:
+    #defining the class
     def __init__(self, database_name = "appData.db"):
         self.database_name = database_name
+    #defining the constructor for creating objects
 
     def create_tables(self):
-
+        #defining the function which will create all of the tables
 
         cx = sqlite3.connect(self.database_name)
-
+        #establishing a connection to the database
         cu = cx.cursor()
 
         cu.execute("""
@@ -23,7 +25,7 @@ class DatabaseHandler:
         
         )           
         """)
-
+        #executing the sql statement for creating the user table
         cu.execute("""
         CREATE TABLE IF NOT EXISTS ticket (
                 
@@ -36,11 +38,11 @@ class DatabaseHandler:
 
                 ON DELETE CASCADE
                 ON UPDATE CASCADE        
-        
+                
         )           
         """)
-
-
+        #executing the sql statement for creating the ticket table
+        #including 'cascade' ensures referential integrity by deleting fields when the foreign key is deleted
 
         cu.execute(""" 
         CREATE TABLE IF NOT EXISTS stock (
@@ -52,6 +54,7 @@ class DatabaseHandler:
                 )
         """
         )
+        #executing the sql statement for creating the stock table
 
         cu.execute("""
         CREATE TABLE IF NOT EXISTS ticket_stock (
@@ -70,6 +73,7 @@ class DatabaseHandler:
                 )                                 
                 
         """)
+        #executing the sql statement for creating the ticketstock linking table
 
         cu.execute("""
         CREATE TABLE IF NOT EXISTS services (
@@ -78,6 +82,7 @@ class DatabaseHandler:
                 )                                 
                 
         """)
+        #executing the sql statement for creating the service table
 
         cu.execute("""
         CREATE TABLE IF NOT EXISTS service_stock (
@@ -96,8 +101,12 @@ class DatabaseHandler:
                 )                                 
                 
         """)
-
+        #executing the sql statement for creating the service stock linking table
 
         cu.execute("PRAGMA foreign_keys = ON")
+        #anabling foreing key functionality 
 
         cx.close()
+
+
+        #CRUD
