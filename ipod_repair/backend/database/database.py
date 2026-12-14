@@ -21,7 +21,8 @@ class DatabaseHandler:
             u_id INTEGER PRIMARY KEY AUTOINCREMENT,
             first_name TEXT NOT NULL, 
             last_name TEXT NOT NULL,
-            email TEXT NOT NULL           
+            email TEXT NOT NULL,
+            password TEXT NOT NULL           
         
         )           
         """)
@@ -78,7 +79,11 @@ class DatabaseHandler:
         cu.execute("""
         CREATE TABLE IF NOT EXISTS services (
             service_id INTEGER NOT NULL,
-            name TEXT NOT NULL
+            name TEXT NOT NULL,
+            
+            FOREIGN KEY (service_id) REFERENCES stock(service_id)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE
                 )                                 
                 
         """)
